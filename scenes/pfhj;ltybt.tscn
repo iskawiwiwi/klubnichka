@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b31hyawc6av0n"]
+
+[ext_resource type="Script" uid="uid://k6ugtdkdt1bl" path="res://scenes/label.gd" id="1_k8ibn"]
+[ext_resource type="Script" uid="uid://76l477rpypk5" path="res://scenes/pfhj;ltybt.gd" id="1_uumr1"]
+[ext_resource type="Script" uid="uid://dgtayn1u8ebr" path="res://scenes/label_2.gd" id="2_smgjr"]
+
+[node name="pfhj;ltybt" type="Node2D" unique_id=576753376]
+script = ExtResource("1_uumr1")
+
+[node name="Label" type="Label" parent="." unique_id=85446912]
+offset_right = 342.0
+offset_bottom = 41.0
+text = "「赤い苺。跳ねるボール。誰もが罪を抱えて生まれる。」"
+script = ExtResource("1_k8ibn")
+
+[node name="Label2" type="Label" parent="." unique_id=1200928403]
+offset_left = -2.0
+offset_top = 40.0
+offset_right = 340.0
+offset_bottom = 81.0
+text = "「少年『Ｏ』はまだ何も知らない。彼を許してはいけない。彼を終わらせなさい。」"
+script = ExtResource("2_smgjr")

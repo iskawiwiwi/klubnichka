@@ -1,12 +1,20 @@
 [gd_scene format=3 uid="uid://bm5wi8nvl657h"]
 
-[ext_resource type="Script" uid="uid://dbgf8dijkha0f" path="res://scripts/item_viewer.gd" id="1_6x8nn"]
 [ext_resource type="PackedScene" uid="uid://ddiig1h6jqwgv" path="res://scenes/rke,ybxrf.tscn" id="1_i0h17"]
 
-[node name="ItemViewer" type="Node3D" unique_id=963315811]
-script = ExtResource("1_6x8nn")
+[node name="ItemViewer" type="CanvasLayer" unique_id=224152301]
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=1972674106]
+[node name="SubViewportContainer" type="SubViewportContainer" parent="." unique_id=634932869]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer" unique_id=1752706810]
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport" unique_id=1972674106]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.003731966, 0.21784472)
+current = true
 
-[node name="rke,ybxrf" parent="." unique_id=1208546019 instance=ExtResource("1_i0h17")]
+[node name="rke,ybxrf" parent="SubViewportContainer/SubViewport" unique_id=1208546019 instance=ExtResource("1_i0h17")]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SubViewportContainer/SubViewport" unique_id=1168363577]
+transform = Transform3D(1, 0, 0, 0, 0.98589104, 0.16738823, 0, -0.16738823, 0.98589104, 0, 0.13563019, 1.2776673)

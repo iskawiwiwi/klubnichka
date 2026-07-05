@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://dsnh2ik3bd4l5" path="res://sprites/bush3.png" id="4_ch4if"]
 [ext_resource type="Texture2D" uid="uid://bc7cjxe2ohro4" path="res://sprites/bush4.png" id="5_f8bao"]
 [ext_resource type="Texture2D" uid="uid://4h8scfm4vsa1" path="res://sprites/bush5.png" id="6_bgeb0"]
-[ext_resource type="PackedScene" uid="uid://bm5wi8nvl657h" path="res://scenes/item_viewer.tscn" id="7_ch4if"]
 [ext_resource type="PackedScene" uid="uid://ddiig1h6jqwgv" path="res://scenes/rke,ybxrf.tscn" id="7_x11nt"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_lad4k"]
@@ -15,7 +14,7 @@
 transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
 script = ExtResource("1_lad4k")
 textures = Array[Texture2D]([ExtResource("2_d8g13"), ExtResource("3_x11nt"), ExtResource("4_ch4if"), ExtResource("5_f8bao"), ExtResource("6_bgeb0")])
-inspect_scene = ExtResource("7_ch4if")
+inspect_scene = ExtResource("7_x11nt")
 
 [node name="Area3D" type="Area3D" parent="." unique_id=1678364605]
 

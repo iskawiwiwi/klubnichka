@@ -4,11 +4,26 @@
 [ext_resource type="Script" uid="uid://ckdm7qc8xpvgm" path="res://scripts/oxae.gd" id="1_f1mp0"]
 [ext_resource type="PackedScene" uid="uid://bfh43dvcrtod7" path="res://scenes/еру_пкщгта.tscn" id="2_7rm8t"]
 [ext_resource type="PackedScene" uid="uid://db655slxr138i" path="res://scenes/bush.tscn" id="3_mwnkt"]
+[ext_resource type="Shader" uid="uid://25k4vndhmdkl" path="res://scenes/oxae.gdshader" id="5_f1mp0"]
 
-[sub_resource type="BoxMesh" id="BoxMesh_pdh8k"]
+[sub_resource type="Environment" id="Environment_mwnkt"]
+background_energy_multiplier = 2.0
+ambient_light_energy = 2.0
+tonemap_exposure = 0.5
+adjustment_enabled = true
+adjustment_brightness = 2.0
+adjustment_contrast = 1.25
+adjustment_saturation = 1.6
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rm8t"]
-albedo_color = Color(0.7921569, 0.12941177, 0.16078432, 1)
+[sub_resource type="CameraAttributesPhysical" id="CameraAttributesPhysical_f1mp0"]
+
+[sub_resource type="Compositor" id="Compositor_xwm3a"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_xwm3a"]
+shader = ExtResource("5_f1mp0")
+shader_parameter/grain_amount = 0.07
+shader_parameter/aberration_amount = 0.004
+shader_parameter/scanline_intensity = 0.06
 
 [node name="oxae" type="Node3D" unique_id=268453026]
 script = ExtResource("1_f1mp0")
@@ -18,19 +33,21 @@ area_size = Vector2(-25, -2)
 
 [node name="player" parent="." unique_id=1729295483 instance=ExtResource("1_7rm8t")]
 
-[node name="Щиоусе" type="Node3D" parent="." unique_id=787773893]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Щиоусе" unique_id=527836597]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7496014, -2.0671878, -1.3929591)
-mesh = SubResource("BoxMesh_pdh8k")
-surface_material_override/0 = SubResource("StandardMaterial3D_7rm8t")
-
-[node name="Щиоусе2" type="Node3D" parent="." unique_id=15529282]
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Щиоусе2" unique_id=1017483797]
-transform = Transform3D(1.03, 0, 0, 0, 2.175, 0, 0, 0, 1.03, -0.48097432, -1.1974968, -4.595107)
-mesh = SubResource("BoxMesh_pdh8k")
-surface_material_override/0 = SubResource("StandardMaterial3D_7rm8t")
-
 [node name="еру пкщгта" parent="." unique_id=646072068 instance=ExtResource("2_7rm8t")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8211226, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1078202673]
+environment = SubResource("Environment_mwnkt")
+camera_attributes = SubResource("CameraAttributesPhysical_f1mp0")
+compositor = SubResource("Compositor_xwm3a")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=474485631]
+layer = 10
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1003533490]
+material = SubResource("ShaderMaterial_xwm3a")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

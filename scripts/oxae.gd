@@ -7,7 +7,7 @@ extends Node3D
 func _ready():
 	for i in range(count):
 		var bush = bush_scene.instantiate()
-		bush.has_strawberry = randf()
+		bush.has_strawberry = randf() > 0.6
 		bush.position = Vector3(
 			randf_range(-area_size.x, area_size.x),
 			-1.5,

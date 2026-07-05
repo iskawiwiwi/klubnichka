@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cw70uohov0io1"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pdh8k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rm8t"]
+albedo_color = Color(0.7921569, 0.12941177, 0.16078432, 1)
+
+[node name="Щиоусе" type="Node3D" unique_id=1196968197]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=480349491]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7496014, -2.0671878, -1.3929591)
+mesh = SubResource("BoxMesh_pdh8k")
+surface_material_override/0 = SubResource("StandardMaterial3D_7rm8t")
