@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c4qvoerqslxpc"]
+
+[ext_resource type="PackedScene" uid="uid://dc067lvty50en" path="res://scenes/player3d.tscn" id="1_7rm8t"]
+[ext_resource type="Script" uid="uid://ckdm7qc8xpvgm" path="res://scripts/oxae.gd" id="1_f1mp0"]
+[ext_resource type="PackedScene" uid="uid://bfh43dvcrtod7" path="res://scenes/еру_пкщгта.tscn" id="2_7rm8t"]
+[ext_resource type="PackedScene" uid="uid://db655slxr138i" path="res://scenes/bush.tscn" id="3_mwnkt"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_pdh8k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7rm8t"]
+albedo_color = Color(0.7921569, 0.12941177, 0.16078432, 1)
+
+[node name="oxae" type="Node3D" unique_id=268453026]
+script = ExtResource("1_f1mp0")
+bush_scene = ExtResource("3_mwnkt")
+count = 40
+area_size = Vector2(-25, -2)
+
+[node name="player" parent="." unique_id=1729295483 instance=ExtResource("1_7rm8t")]
+
+[node name="Щиоусе" type="Node3D" parent="." unique_id=787773893]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Щиоусе" unique_id=527836597]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7496014, -2.0671878, -1.3929591)
+mesh = SubResource("BoxMesh_pdh8k")
+surface_material_override/0 = SubResource("StandardMaterial3D_7rm8t")
+
+[node name="Щиоусе2" type="Node3D" parent="." unique_id=15529282]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Щиоусе2" unique_id=1017483797]
+transform = Transform3D(1.03, 0, 0, 0, 2.175, 0, 0, 0, 1.03, -0.48097432, -1.1974968, -4.595107)
+mesh = SubResource("BoxMesh_pdh8k")
+surface_material_override/0 = SubResource("StandardMaterial3D_7rm8t")
+
+[node name="еру пкщгта" parent="." unique_id=646072068 instance=ExtResource("2_7rm8t")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.8211226, 0)

@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://belec6igpfxfv"]
+
+[ext_resource type="Texture2D" uid="uid://bcuxlx6v8b4tx" path="res://sprites/o0f1.png" id="1_c3g1v"]
+[ext_resource type="Texture2D" uid="uid://bqqo6v7hnl0bu" path="res://sprites/o0f2.png" id="2_cvofl"]
+[ext_resource type="Texture2D" uid="uid://brsqmx233fi4t" path="res://sprites/o0f3.png" id="3_w10fm"]
+[ext_resource type="Texture2D" uid="uid://nw1eh5rfeojo" path="res://sprites/o0f4.png" id="4_sbiyn"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vqc8q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_c3g1v")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_cvofl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_w10fm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_sbiyn")
+}],
+"loop": false,
+"name": &"scared",
+"speed": 10.0
+}]
+
+[node name="o" type="Node2D" unique_id=1861547471]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1808308723]
+position = Vector2(-25.999994, -3.8146973e-06)
+scale = Vector2(1.2659575, 1.2340425)
+sprite_frames = SubResource("SpriteFrames_vqc8q")
+animation = &"scared"

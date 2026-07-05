@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://deun4r4ujd58a"]
+
+[ext_resource type="SpriteFrames" uid="uid://d2ybpqx318h0v" path="res://resource/playeranim.tres" id="1_3vyb7"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ur7pv"]
+
+[node name="player" type="Node2D" unique_id=700558231 groups=["player"]]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=658122034]
+position = Vector2(3, -5)
+scale = Vector2(0.125, 0.10585108)
+sprite_frames = ExtResource("1_3vyb7")
+animation = &"walk"
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=183535677]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1745048293]
+shape = SubResource("CapsuleShape2D_ur7pv")

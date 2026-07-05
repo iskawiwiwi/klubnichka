@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dc067lvty50en"]
+
+[ext_resource type="SpriteFrames" uid="uid://d2ybpqx318h0v" path="res://resource/playeranim.tres" id="1_b6dr0"]
+[ext_resource type="Script" uid="uid://ib80ivawknt6" path="res://scripts/player_3d.gd" id="1_k868f"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_pdh8k"]
+radius = 0.48535156
+height = 2.2753906
+
+[node name="player" type="CharacterBody3D" unique_id=1729295483]
+script = ExtResource("1_k868f")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="." unique_id=1991064524]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.016859889, -0.017731667, 0.0018267632)
+sprite_frames = ExtResource("1_b6dr0")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1868365103]
+transform = Transform3D(1, 0, 0, 0, 0.98599607, 0.16676876, 0, -0.16676876, 0.98599607, 0, 1.151798, 3.3892348)
+fov = 98.7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=939997760]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21055016, -0.41972065, 0.042900085)
+shape = SubResource("CapsuleShape3D_pdh8k")

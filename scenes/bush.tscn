@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://db655slxr138i"]
+
+[ext_resource type="Script" uid="uid://b6vnshioyh7mt" path="res://scripts/bush.gd" id="1_lad4k"]
+[ext_resource type="Texture2D" uid="uid://bjjxarb1dnqhx" path="res://sprites/bush1.png" id="2_d8g13"]
+[ext_resource type="Texture2D" uid="uid://bxxq405ufuqx8" path="res://sprites/bush2.png" id="3_x11nt"]
+[ext_resource type="Texture2D" uid="uid://dsnh2ik3bd4l5" path="res://sprites/bush3.png" id="4_ch4if"]
+[ext_resource type="Texture2D" uid="uid://bc7cjxe2ohro4" path="res://sprites/bush4.png" id="5_f8bao"]
+[ext_resource type="Texture2D" uid="uid://4h8scfm4vsa1" path="res://sprites/bush5.png" id="6_bgeb0"]
+[ext_resource type="PackedScene" uid="uid://bm5wi8nvl657h" path="res://scenes/item_viewer.tscn" id="7_ch4if"]
+[ext_resource type="PackedScene" uid="uid://ddiig1h6jqwgv" path="res://scenes/rke,ybxrf.tscn" id="7_x11nt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_lad4k"]
+
+[node name="bush" type="Node3D" unique_id=32224492]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+script = ExtResource("1_lad4k")
+textures = Array[Texture2D]([ExtResource("2_d8g13"), ExtResource("3_x11nt"), ExtResource("4_ch4if"), ExtResource("5_f8bao"), ExtResource("6_bgeb0")])
+inspect_scene = ExtResource("7_ch4if")
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1678364605]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1312435396]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.072143555, 0)
+shape = SubResource("BoxShape3D_lad4k")
+
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=1838503515]
+billboard = 1
+alpha_cut = 1
+
+[node name="rke,ybxrf" parent="." unique_id=1208546019 instance=ExtResource("7_x11nt")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.37440294, 0, 0)
+visible = false
+
+[connection signal="body_entered" from="Area3D" to="." method="_on_area_3d_body_entered"]
+[connection signal="body_exited" from="Area3D" to="." method="_on_area_3d_body_exited"]

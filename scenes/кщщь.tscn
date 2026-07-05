@@ -1,0 +1,96 @@
+[gd_scene format=3 uid="uid://bg5dixnkythsa"]
+
+[ext_resource type="Script" uid="uid://bb05gxrpkj34a" path="res://scripts/rigid_body_2d.gd" id="1_r4fqo"]
+[ext_resource type="Texture2D" uid="uid://cr1x7sb5eh8cc" path="res://sprites/ball.png" id="2_42cs2"]
+[ext_resource type="FontFile" uid="uid://dyqhomsvs6204" path="res://Darling.ttf" id="3_42cs2"]
+[ext_resource type="Texture2D" uid="uid://c0o5660b52s13" path="res://sprites/stool.png" id="3_iroie"]
+[ext_resource type="Texture2D" uid="uid://bcuxlx6v8b4tx" path="res://sprites/o0f1.png" id="5_qnlb7"]
+[ext_resource type="Texture2D" uid="uid://bqqo6v7hnl0bu" path="res://sprites/o0f2.png" id="6_8qbex"]
+[ext_resource type="Texture2D" uid="uid://brsqmx233fi4t" path="res://sprites/o0f3.png" id="7_lrnwm"]
+[ext_resource type="Texture2D" uid="uid://nw1eh5rfeojo" path="res://sprites/o0f4.png" id="8_ma403"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_iroie"]
+radius = 46.09772
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hbeur"]
+size = Vector2(1163, 20)
+
+[sub_resource type="LabelSettings" id="LabelSettings_iroie"]
+font = ExtResource("3_42cs2")
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vqc8q"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_qnlb7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_8qbex")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_lrnwm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ma403")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_ma403")
+}],
+"loop": false,
+"name": &"scared",
+"speed": 10.0
+}]
+
+[node name="Кщщь" type="Node2D" unique_id=391425635]
+
+[node name="Ифдд" type="Node2D" parent="." unique_id=1972286975]
+position = Vector2(565, 470)
+
+[node name="RigidBody2D" type="RigidBody2D" parent="Ифдд" unique_id=130860147]
+input_pickable = true
+script = ExtResource("1_r4fqo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ифдд/RigidBody2D" unique_id=139872878]
+shape = SubResource("CircleShape2D_iroie")
+
+[node name="Sprite2D" type="Sprite2D" parent="Ифдд/RigidBody2D" unique_id=1103850723]
+scale = Vector2(0.3940678, 0.38617018)
+texture = ExtResource("2_42cs2")
+
+[node name="Щиыефсду" type="Node2D" parent="." unique_id=520957107]
+position = Vector2(0, 600)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="Щиыефсду" unique_id=1562624536]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Щиыефсду/StaticBody2D" unique_id=715211710]
+position = Vector2(566, -60)
+shape = SubResource("RectangleShape2D_hbeur")
+
+[node name="Sprite2D" type="Sprite2D" parent="Щиыефсду" unique_id=4188953]
+position = Vector2(555, -10)
+texture = ExtResource("3_iroie")
+
+[node name="Label" type="Label" parent="." unique_id=220540895]
+offset_left = 34.0
+offset_top = 572.33
+offset_right = 69.740005
+offset_bottom = 595.33
+scale = Vector2(1.935, 1.935)
+size_flags_horizontal = 4
+text = "depay"
+label_settings = SubResource("LabelSettings_iroie")
+horizontal_alignment = 1
+vertical_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="o" type="Node2D" parent="." unique_id=1861547471]
+position = Vector2(612, 332.00003)
+scale = Vector2(1.185, 1.185)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="o" unique_id=1808308723]
+position = Vector2(-22.784805, 43.037945)
+scale = Vector2(1.2659575, 1.2340425)
+sprite_frames = SubResource("SpriteFrames_vqc8q")
+animation = &"scared"
+
+[connection signal="input_event" from="Ифдд/RigidBody2D" to="Ифдд" method="_on_rigid_body_2d_input_event"]

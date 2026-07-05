@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://bfh43dvcrtod7"]
+
+[ext_resource type="Texture2D" uid="uid://dnarnpgvun6f2" path="res://sprites/grass.png" id="1_4j0n1"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jk40i"]
+size = Vector3(39.069214, 0.42285156, 4.779663)
+
+[node name="еру пкщгта" type="Node3D" unique_id=646072068]
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=378498600]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=2010369419]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.800354, 0, 0)
+shape = SubResource("BoxShape3D_jk40i")
+
+[node name="Sprite3D" type="Sprite3D" parent="StaticBody3D" unique_id=54536159]
+transform = Transform3D(-4.034422, 2.3490107e-07, -3.8213705e-15, 0, -1.1745053e-07, -0.99999994, -3.5270037e-07, -2.686955, 4.3711385e-08, 0, -0.6660147, -1.0095685)
+modulate = Color(0.07211635, 0.3857337, 0.38685888, 1)
+texture = ExtResource("1_4j0n1")
